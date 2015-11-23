@@ -10,6 +10,7 @@ The webserver program `notify.py` needs a great deal of customization to work:
 - a `...Cert.pem` file must be created and in same directory as `notify.py`
 - a `...Key.pem` file must be created and in same directory as `notify.py`
 - a token given to the iOS app at runtime and displayed in the console log output must be added to `notify.py`
+- installation of the python Apple Push Notification service framework by David Jacobs
 
 The creation of the `.pem` files is non-trivial:
 - create a certificate signing request using OSX's Keychain Access tool                                                            
@@ -20,7 +21,10 @@ The creation of the `.pem` files is non-trivial:
 - create a private key `.pem` file via the certificate signing request, and .pem SSL certificate (this is the `...Key.pem` file)
 an excellent tutorial on how to set up the `.pem` files can be found [here](http://www.raywenderlich.com/32960/apple-push-notification-services-in-ios-6-tutorial-part-1).
 
+In addition you must install David Jacob's python framework for the Apple Push Notification Service located [here.](https://github.com/djacobs/PyAPNs.git).  `notify.py` uses this framework.  To keep things easy, I just copied `notify.py` to the root directory of the `PyAPNs` framework.
+
 ### Running the python webserver program
+
 Once the `notify.py` file has been configured correctly a run of the program looks like this:
 
     bowsprit:PyAPNS bdugan$ python notify.py
@@ -30,60 +34,49 @@ Once the `notify.py` file has been configured correctly a run of the program loo
     Enter PEM pass phrase:
     Waiting for program to end (takes about a minute to timeout)
 
-As a result of running the program a notification will be sent to the iOS app `edu.stonehill.LongRunningTaskRemoteNotificationExample` running on your iOS device.  You can view this notification outside of the app by looking here:
+As a result of running the program a notification will be sent to the iOS app `edu.stonehill.LongRunningTaskRemoteNotificationExample` running on your iOS device.  Outside of the app, you can use the iOS Notification center to view and manage the remote notifications.
 
 <img src="http://www.stonehill.edu/compsci/bdugan/LongRunningTaskRemoteNotificationExample/Screenshot.png" height=500/>
 
+### Running the iOS app
+
 The xcode project should be imported into xcode and can be run from xcode (lots of good debugging feedback) or standalone after deployed to an iOS device. After downloading, building, deploying, and running the project you will see a simple UI:
 
-<img src="http://www.stonehill.edu/compsci/bdugan/LongRunningTaskFetchExample/Screenshot.png" height=500/>
+<img src="http://www.stonehill.edu/compsci/bdugan/LongRunningTaskRemoteNotificationExample/ScreenshotII.png" height=500/>
 
-- `State`: Ready, Fetching
-- `Time(s)`: time elapsed since background fetch began
-- `URL`: enter the domain name or IP address of the web server you will upload the file to
-- `Data`: the server response from the fetch request
+- `Remote Notification Received`: a text box that displays the contents of the last remote notification that was received by the app
 
-To start the long running task background fetch use the xcode `Debug -> Simulate Background Fetch`.  This will put the application in the background and invoke `UIApplicationDelegate -> application:performFetchWithCompletionHandler:` which will start the background fetch.  
+In addition the following output will appear in the console:
 
-**NOTE:** do not put the application in the background manually (e.g. via the home button on the iOS device).  If you do this then the xcode `Debug -> Simulate Background Fetch` will not work.
+    2015-11-23 16:42:33.569 LongRunningTaskRemoteNotificationExample[530:181891] -[AppDelegate application:didFinishLaunchingWithOptions:]
+    2015-11-23 16:42:33.618 LongRunningTaskRemoteNotificationExample[530:181891] -[AppDelegate application:didRegisterForRemoteNotificationsWithDeviceToken:]: Copy this token to your server: <7a82c036 1064752f f1c0ba39 a1c1c109 91832ea4 402e6933 1dcfa8d8 bd244fd9>
+    2015-11-23 16:42:33.620 LongRunningTaskRemoteNotificationExample[530:181891] -[AppDelegate applicationDidBecomeActive:]
 
-To get feedback about the background fetch you can use a network proxy via OSX terminal window command `rvictl -s [your ios device UDID]` and Wireshark (on network device rvi0) to watch network traffic you can see the data task upload is occurring.  Tell Wireshark to filter only traffic between the phone, the ip address of the server you are uploading the document to, and the port the server is listening on:
-<img src="http://www.stonehill.edu/compsci/bdugan/LongRunningTaskFetchExample/Wireshark.png" height=500/>
+Now follow these steps:
+- copy and paste the token displayed to the variable `token_hex` in the webserver program `notify.py`
+- make sure that the `...Cert.pem` and `...Key.pem` files have been properly configured and placed in the same directory as `notify.py`
+- place the iOS app in the background (e.g. via the home button on the iOS device)
+- run `notify.py`
 
-When you see the HTTP Response (200) and fin,ack (from the background fetch task running on the ios device) appear in the Wireshark capture the background fetch task is complete.
+You will see the following console output:
 
-After `UIApplicationDelegate -> application:performFetchWithCompletionHandler:` completes and the background fetch task completes the following methods are called (in this order):
-- `NSURLSessionDataDelegate -> URLSession:dataTask:didReceiveResponse:completionHandler:`
-- `NSURLSessionDataDelegate -> URLSession:dataTask:didReceiveData:`
-- `NSURLSessionTaskDelegate -> URLSession:task:didCompleteWithError:`
+    2015-11-23 16:42:33.569 LongRunningTaskRemoteNotificationExample[530:181891] -[AppDelegate application:didFinishLaunchingWithOptions:]
+    2015-11-23 16:42:33.618 LongRunningTaskRemoteNotificationExample[530:181891] -[AppDelegate application:didRegisterForRemoteNotificationsWithDeviceToken:]: Copy this token to your server: <7a82c036 1064752d e1c0ba39 a1c1c109 91832ea4 402e6933 1dcfa8d8 bd244fd9>
+    2015-11-23 16:42:33.620 LongRunningTaskRemoteNotificationExample[530:181891] -[AppDelegate applicationDidBecomeActive:]
+    2015-11-23 16:48:45.334 LongRunningTaskRemoteNotificationExample[530:181891] -[AppDelegate applicationWillResignActive:]
+    2015-11-23 16:48:48.241 LongRunningTaskRemoteNotificationExample[530:181891] -[AppDelegate applicationDidEnterBackground:]
+    2015-11-23 16:49:09.056 LongRunningTaskRemoteNotificationExample[530:181891] State: Background, BackgroundTimeRemaining: 29.955943
+    2015-11-23 16:49:09.057 LongRunningTaskRemoteNotificationExample[530:181891] -[AppDelegate application:didReceiveRemoteNotification:fetchCompletionHandler:]: {
+        aps =     {
+            alert = "Watson, come here I need you.";
+            badge = 1;
+            "content-available" = 1;
+        };
+    }
 
-The user interface is updated with a new status and a string version of the response from the server.
 
-<img src="http://www.stonehill.edu/compsci/bdugan/LongRunningTaskFetchExample/ScreenshotII.png" height=500/>
+If the app is brought back to the foreground, the user interface is updated with a new status and a string version of the response from the server:
 
-Additionally output from the console during the execution of the app looks like this:
+<img src="http://www.stonehill.edu/compsci/bdugan/LongRunningTaskFetchExample/ScreenshotIII.png" height=500/>
 
-    2015-11-17 11:13:27.204 LongRunningTaskFetchExample[206:6560] -[AppDelegate application:didFinishLaunchingWithOptions:]
-    2015-11-17 11:13:27.271 LongRunningTaskFetchExample[206:6560] -[AppDelegate applicationDidBecomeActive:]
-    2015-11-17 11:13:34.730 LongRunningTaskFetchExample[206:6560] -[AppDelegate applicationWillResignActive:]
-    2015-11-17 11:13:34.735 LongRunningTaskFetchExample[206:6560] -[AppDelegate applicationDidEnterBackground:]
-    2015-11-17 11:13:35.774 LongRunningTaskFetchExample[206:6560] -[AppDelegate application:performFetchWithCompletionHandler:] begin fetch
-    2015-11-17 11:13:35.779 LongRunningTaskFetchExample[206:6560] State: Background, BackgroundTimeRemaining: 28.954397
-    2015-11-17 11:13:35.798 LongRunningTaskFetchExample[206:6560] State: Background, BackgroundTimeRemaining: 28.942942
-    2015-11-17 11:13:35.799 LongRunningTaskFetchExample[206:6560] -[AppDelegate application:performFetchWithCompletionHandler:] end fetch
-    2015-11-17 11:13:36.273 LongRunningTaskFetchExample[206:6690] -[AppDelegate URLSession:dataTask:didReceiveResponse:completionHandler:]: <NSHTTPURLResponse: 0x165c7870> { URL: http://10.157.239.129:42000/ } { status code: 200, headers {
-    "Content-Length" = 101;
-    "Content-Type" = "text/html";
-    Date = "Tue, 17 Nov 2015 16:13:36 GMT";
-    Server = "BaseHTTP/0.3 Python/2.7.10";
-    } }
-    2015-11-17 11:13:36.277 LongRunningTaskFetchExample[206:6690] -[AppDelegate URLSession:dataTask:didReceiveData:]: <html><head><title>GET RESPONSE</title></head><body><p>The fetch data was uploaded.</p></body></html>
-    2015-11-17 11:13:36.279 LongRunningTaskFetchExample[206:6690] State: Background, BackgroundTimeRemaining: 28.453642
-    2015-11-17 11:13:36.286 LongRunningTaskFetchExample[206:6690] -[AppDelegate URLSession:task:didCompleteWithError:] succeeded with response: <NSHTTPURLResponse: 0x165c7870> { URL: http://10.157.239.129:42000/ } { status code: 200, headers {
-    "Content-Length" = 101;
-    "Content-Type" = "text/html";
-    Date = "Tue, 17 Nov 2015 16:13:36 GMT";
-    Server = "BaseHTTP/0.3 Python/2.7.10";
-    } }
-
-Results of experimentation show that your iOS app has **30 seconds** from the moment `UIApplicationDelegate -> application:performFetchWithCompletionHandler:` is invoked to complete the fetch and process the response from the server.
+Results of experimentation show that your iOS app has **30 seconds** from the moment `UIApplicationDelegate -> application:didReceiveRemoteNotification:fetchCompletionHandler:` is invoked to process the remote notification from the Apple Push Notification service.
