@@ -16,6 +16,7 @@ The creation of the `.pem` files is not trivial and involves the following:
 - download the development SSL certificate to your OSX machine                                                                     
 - create an SSL certificate `.pem` file via openssl and the SSL certificate you download on your OSX machine (this is the `...Cert.pem` file)
 - create a private key `.pem` file via the certificate signing request, and .pem SSL certificate (this is the `...Key.pem` file)
+an excellent tutorial on how to set up the `.pem` files can be found [here](http://www.raywenderlich.com/32960/apple-push-notification-services-in-ios-6-tutorial-part-1).
 
 Once the `notify.py` file has been configured correctly a run of the program looks like this:
 
@@ -25,6 +26,7 @@ Once the `notify.py` file has been configured correctly a run of the program loo
     Sending notification
     Enter PEM pass phrase:
     Waiting for program to end (takes about a minute to timeout)
+
 
 The xcode project should be imported into xcode and can be run from xcode (lots of good debugging feedback) or standalone after deployed to an iOS device. After downloading, building, deploying, and running the project you will see a simple UI:
 
