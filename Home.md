@@ -1,6 +1,6 @@
-## LongRunningTaskFetchExample
+## LongRunningTaskRemoteNotificationExample
 
-A minimized project that demonstrates how use remote notifications to implement long running tasks.  The project has two major pieces:
+A minimized project that demonstrates how use Apple Push Notifications as remote notifications to implement long running tasks.  The project has two major pieces:
 - a python webserver program run on a host accessible to your iOS device
 - an xcode project that will be deployed and run on your iOS device
 
@@ -9,7 +9,7 @@ The webserver program `notify.py` needs a great deal of customization to work:
 - a `...Key.pem` file must be created and in same directory as `notify.py`
 - a token given to the iOS app at runtime and displayed in the console log output must be added to `notify.py`
 
-The creation of the .pem files is not trivial and involves the following:
+The creation of the `.pem` files is not trivial and involves the following:
 - create a certificate signing request using OSX's Keychain Access tool                                                            
 - create a new app via the iOS Developer Center                                                                                    
 - create a development SSL certificate for app via the iOS Developer Center                                                        
