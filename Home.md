@@ -77,6 +77,6 @@ You will see the following console output:
 
 If the app is brought back to the foreground, the user interface is updated with a new status and a string version of the response from the server:
 
-<img src="http://www.stonehill.edu/compsci/bdugan/LongRunningTaskFetchExample/ScreenshotIII.png" height=500/>
+<img src="http://www.stonehill.edu/compsci/bdugan/LongRunningTaskRemoteNotificationExample/ScreenshotIII.png" height=500/>
 
 Results of experimentation show that your iOS app has **30 seconds** from the moment `UIApplicationDelegate -> application:didReceiveRemoteNotification:fetchCompletionHandler:` is invoked to process the remote notification from the Apple Push Notification service.
