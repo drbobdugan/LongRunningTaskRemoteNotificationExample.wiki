@@ -11,7 +11,7 @@ The webserver program `notify.py` needs a great deal of customization to work:
 - a `...Key.pem` file must be created and in same directory as `notify.py`
 - a token given to the iOS app at runtime and displayed in the console log output must be added to `notify.py`
 
-The creation of the `.pem` files is not trivial and involves the following:
+The creation of the `.pem` files is non-trivial:
 - create a certificate signing request using OSX's Keychain Access tool                                                            
 - create a new app via the iOS Developer Center                                                                                    
 - create a development SSL certificate for app via the iOS Developer Center                                                        
@@ -20,6 +20,7 @@ The creation of the `.pem` files is not trivial and involves the following:
 - create a private key `.pem` file via the certificate signing request, and .pem SSL certificate (this is the `...Key.pem` file)
 an excellent tutorial on how to set up the `.pem` files can be found [here](http://www.raywenderlich.com/32960/apple-push-notification-services-in-ios-6-tutorial-part-1).
 
+### Running the python webserver program
 Once the `notify.py` file has been configured correctly a run of the program looks like this:
 
     bowsprit:PyAPNS bdugan$ python notify.py
@@ -29,6 +30,9 @@ Once the `notify.py` file has been configured correctly a run of the program loo
     Enter PEM pass phrase:
     Waiting for program to end (takes about a minute to timeout)
 
+As a result of running the program a notification will be sent to the iOS app `edu.stonehill.LongRunningTaskRemoteNotificationExample` running on your iOS device.  You can view this notification outside of the app by looking here:
+
+<img src="http://www.stonehill.edu/compsci/bdugan/LongRunningTaskRemoteNotificationExample/Screenshot.png" height=500/>
 
 The xcode project should be imported into xcode and can be run from xcode (lots of good debugging feedback) or standalone after deployed to an iOS device. After downloading, building, deploying, and running the project you will see a simple UI:
 
