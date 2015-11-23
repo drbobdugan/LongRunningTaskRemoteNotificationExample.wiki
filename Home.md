@@ -4,6 +4,8 @@ A minimized project that demonstrates how use Apple Push Notifications as remote
 - a python webserver program run on a host accessible to your iOS device
 - an xcode project that will be deployed and run on your iOS device
 
+### Configuring python webserver program
+
 The webserver program `notify.py` needs a great deal of customization to work:
 - a `...Cert.pem` file must be created and in same directory as `notify.py`
 - a `...Key.pem` file must be created and in same directory as `notify.py`
