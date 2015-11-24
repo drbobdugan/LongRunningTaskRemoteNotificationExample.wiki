@@ -21,7 +21,7 @@ The creation of the `.pem` files is non-trivial:
 - create a private key `.pem` file via the certificate signing request, and .pem SSL certificate (this is the `...Key.pem` file)
 an excellent tutorial on how to set up the `.pem` files can be found [here](http://www.raywenderlich.com/32960/apple-push-notification-services-in-ios-6-tutorial-part-1).
 
-In addition you must install David Jacob's python framework for the Apple Push Notification Service located [here.](https://github.com/djacobs/PyAPNs.git).  `notify.py` uses this framework.  To keep things easy, I just copied `notify.py` to the root directory of the `PyAPNs` framework.
+In addition you must install David Jacob's python framework for the Apple Push Notification Service located [here](https://github.com/djacobs/PyAPNs.git).  `notify.py` uses this framework.  To keep things easy, I just copied `notify.py` to the root directory of the `PyAPNs` framework.
 
 ### Running the python webserver program
 
@@ -58,7 +58,7 @@ Now follow these steps:
 - place the iOS app in the background (e.g. via the home button on the iOS device)
 - run `notify.py`
 
-You will see the following console output:
+You will see the following iOS app console output (the `notify.py` console output was described earlier):
 
     2015-11-23 16:42:33.569 LongRunningTaskRemoteNotificationExample[530:181891] -[AppDelegate application:didFinishLaunchingWithOptions:]
     2015-11-23 16:42:33.618 LongRunningTaskRemoteNotificationExample[530:181891] -[AppDelegate application:didRegisterForRemoteNotificationsWithDeviceToken:]: Copy this token to your server: <7a82c036 1064752d e1c0ba39 a1c1c109 91832ea4 402e6933 1dcfa8d8 bd244fd9>
@@ -79,4 +79,4 @@ If the app is brought back to the foreground, the user interface is updated with
 
 <img src="http://www.stonehill.edu/compsci/bdugan/LongRunningTaskRemoteNotificationExample/ScreenshotIII.png" height=500/>
 
-Results of experimentation show that your iOS app has **30 seconds** from the moment `UIApplicationDelegate -> application:didReceiveRemoteNotification:fetchCompletionHandler:` is invoked to process the remote notification from the Apple Push Notification service.
+Results of experimentation show that your iOS app has **30 seconds** from the moment `UIApplicationDelegate -> application:didReceiveRemoteNotification:fetchCompletionHandler:` is invoked to process the remote notification.
