@@ -75,8 +75,8 @@ You will see the following iOS app console output (the `notify.py` console outpu
     }
 
 
-If the app is brought back to the foreground, the user interface is updated with a new status and a string version of the response from the server:
+Results of experimentation show that an iOS app that processes a remote push notification in the background has **30 seconds** from the moment `UIApplicationDelegate -> application:didReceiveRemoteNotification:fetchCompletionHandler:` is invoked to process the remote notification.
+
+If the app processes the remote push notification in the foreground OR is launched when the user taps on a remote push notification in the iOS notification center, then the app's user interface is updated with a new status and a string version of the notification:
 
 <img src="http://www.stonehill.edu/compsci/bdugan/LongRunningTaskRemoteNotificationExample/ScreenshotIII.png" height=500/>
-
-Results of experimentation show that your iOS app has **30 seconds** from the moment `UIApplicationDelegate -> application:didReceiveRemoteNotification:fetchCompletionHandler:` is invoked to process the remote notification.
