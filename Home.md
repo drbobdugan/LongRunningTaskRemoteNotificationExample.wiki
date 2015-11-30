@@ -7,9 +7,9 @@ A minimized project that demonstrates how use Apple Push Notifications as remote
 ### Configuring python webserver program
 
 The webserver program `notify.py` needs a great deal of customization to work:
-- a `...Cert.pem` file must be created and in same directory as `notify.py`
-- a `...Key.pem` file must be created and in same directory as `notify.py`
-- a token given to the iOS app at runtime and displayed in the console log output must be added to `notify.py`
+- a `...Cert.pem` file must be created and in same directory as `notify.py` and code in `notify.py` must be updated with the name of this file.
+- a `...Key.pem` file must be created and in same directory as `notify.py` and code in `notify.py` must be updated with the name of this file.
+- a token given to the iOS app at runtime and displayed in the console log output must be added to `notify.py` (see **Running the iOS app** below)
 - installation of the python Apple Push Notification service framework by David Jacobs
 
 The creation of the `.pem` files is non-trivial:
@@ -24,6 +24,8 @@ an excellent tutorial on how to set up the `.pem` files can be found [here](http
 In addition you must install David Jacob's python framework for the Apple Push Notification Service located [here](https://github.com/djacobs/PyAPNs.git).  `notify.py` uses this framework.  To keep things easy, I just copied `notify.py` to the root directory of the `PyAPNs` framework.
 
 ### Running the python webserver program
+
+NOTE: You will need to run the iOS app first to configure `notify.py` with the id of the token that links the iOS app to Apple's push notificaions (see **Running the iOS app** below).
 
 Once the `notify.py` file has been configured correctly a run of the program looks like this:
 
